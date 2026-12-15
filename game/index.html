@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twinlight Atelier — Spot the Shift</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud-top">
+    <div id="brand">
+      <div id="brand-mark" aria-hidden="true"><span class="dot dot-a"></span><span class="dot dot-b"></span></div>
+      <div>
+        <h1 id="game-title">Twinlight Atelier</h1>
+        <p id="scene-line"><span id="scene-title">Harbor Dawn</span> · <span id="scene-tagline">First light over the pier</span></p>
+      </div>
+    </div>
+    <div id="counter-pill" aria-live="polite">
+      <span id="counter-number">9</span>
+      <span id="counter-word">LEFT</span>
+    </div>
+    <div id="hud-stats">
+      <div class="stat" id="timer-stat">
+        <span class="stat-label">TIME</span>
+        <span class="stat-value" id="timer-value">3:30</span>
+        <span id="timer-bar"><span id="timer-fill"></span></span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">SCORE</span>
+        <span class="stat-value" id="score-value">0</span>
+      </div>
+      <div class="stat" id="combo-stat">
+        <span class="stat-label">COMBO</span>
+        <span class="stat-value" id="combo-value">×1</span>
+      </div>
+    </div>
+    <nav id="hud-buttons" aria-label="Game controls">
+      <button id="btn-hint" type="button" title="Hint (H)">Hint <span id="hint-count">3</span></button>
+      <button id="btn-lens" type="button" title="Magnifier (M)" aria-pressed="false">Lens</button>
+      <button id="btn-pause" type="button" title="Pause (P)">❚❚</button>
+      <button id="btn-sound" type="button" title="Sound on/off" aria-pressed="true">♪ On</button>
+      <button id="btn-menu" type="button" title="Menu (Esc)">☰ Menu</button>
+    </nav>
+  </header>
+
+  <main id="stage">
+    <canvas id="game-canvas" width="1280" height="592" aria-label="Two near-identical pictures. Click a difference on either picture to mark it."></canvas>
+    <div id="overlay" hidden>
+      <div id="overlay-card" role="dialog" aria-modal="true" aria-labelledby="overlay-title">
+        <h2 id="overlay-title">Twinlight Atelier</h2>
+        <p id="overlay-sub"></p>
+        <div id="overlay-body"></div>
+        <div id="overlay-actions"></div>
+      </div>
+    </div>
+    <div id="toast" aria-live="polite" hidden></div>
+  </main>
+
+  <footer id="hud-bottom">
+    <div id="campaign-track" aria-label="Campaign progress"></div>
+    <p id="controls-help">Click either picture · <b>Arrows/WASD</b> + <b>Enter</b> · <b>Tab</b> swap · <b>H</b> hint · <b>M</b> lens · <b>P</b> pause</p>
+    <p id="found-line"><span id="found-count">0 found</span> · <span id="miss-line">0 misses</span></p>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
